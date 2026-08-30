@@ -1,17 +1,11 @@
-"""
-pages/2_Profit_Loss_Prediction.py
-Profit / Loss Prediction Page (Classification)
-"""
-
 import streamlit as st
 import pandas as pd
 import joblib
 
 st.set_page_config(page_title="Profit/Loss Prediction", page_icon="✅", layout="wide")
 
-# ═══════════════════════════════════════════════════════════
+
 # LOAD MODEL AND ENCODERS
-# ═══════════════════════════════════════════════════════════
 
 @st.cache_resource
 def load_classification_assets():
@@ -33,9 +27,8 @@ except FileNotFoundError as e:
     assets_loaded = False
     st.error(f"Required file not found: {e}")
 
-# ═══════════════════════════════════════════════════════════
 # PAGE CONTENT
-# ═══════════════════════════════════════════════════════════
+
 
 st.title("✅ Profit / Loss Prediction")
 st.markdown("Predict whether a campaign will be **Profitable** or result in a **Loss**.")
