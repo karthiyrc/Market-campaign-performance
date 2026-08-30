@@ -1,17 +1,11 @@
-"""
-pages/1_Revenue_Prediction.py
-Revenue Prediction Page (Regression)
-"""
-
 import streamlit as st
 import pandas as pd
 import joblib
 
 st.set_page_config(page_title="Revenue Prediction", page_icon="📈", layout="wide")
 
-# ═══════════════════════════════════════════════════════════
+
 # LOAD MODEL AND ENCODERS
-# ═══════════════════════════════════════════════════════════
 
 @st.cache_resource
 def load_regression_assets():
@@ -33,9 +27,8 @@ except FileNotFoundError as e:
     assets_loaded = False
     st.error(f"Required file not found: {e}")
 
-# ═══════════════════════════════════════════════════════════
+
 # PAGE CONTENT
-# ═══════════════════════════════════════════════════════════
 
 st.title("📈 Revenue Prediction")
 st.markdown("Predict expected campaign Revenue using the trained regression model.")
